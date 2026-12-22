@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA · IdeaboxAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4efe6;
+    --ink:#14161a;
+    --muted:#5d6068;
+    --line:#d9d2c3;
+    --pass:#1f7a4d;
+    --fail:#c8442b;
+    --warn:#d99a1c;
+    --card:#fbf8f2;
+    --display:'Fraunces',Georgia,serif;
+    --body:'Instrument Sans',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 85% 8%, rgba(217,154,28,.14), transparent 40%),
+      linear-gradient(var(--line) 1px, transparent 1px);
+    background-size:auto, 100% 32px;
+    background-attachment:fixed;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+
+  /* NAV */
+  nav{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+  .logo{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em}
+  .logo span{color:var(--pass)}
+  .tag{
+    font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    border:1.5px solid var(--ink);padding:4px 10px;border-radius:999px;margin-left:12px;
+  }
+  nav ul{display:flex;gap:28px;list-style:none;font-size:14px;font-weight:500}
+  nav a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid transparent;transition:border-color .2s}
+  nav a:hover{border-color:var(--ink)}
+
+  /* HERO */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding:56px 0 96px}
+  .eyebrow{font-family:var(--mono);font-size:13px;color:var(--pass);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--pass);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,122,77,.5)}70%{box-shadow:0 0 0 10px rgba(31,122,77,0)}100%{box-shadow:0 0 0 0 rgba(31,122,77,0)}}
+  h1{
+    font-family:var(--display);font-weight:800;
+    font-size:clamp(44px,6.4vw,84px);line-height:.98;letter-spacing:-.035em;
+  }
+  h1 em{font-style:italic;font-weight:400;color:var(--fail);position:relative;white-space:nowrap}
+  h1 em::after{
+    content:"";position:absolute;left:0;right:0;bottom:2px;height:8px;
+    background:var(--warn);opacity:.45;z-index:-1;transform:skew(-12deg);
+  }
+  .lede{font-size:19px;color:var(--muted);max-width:30em;margin:26px 0 36px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    font-family:var(--body);font-weight:600;font-size:15px;text-decoration:none;
+    padding:14px 24px;border-radius:6px;border:2px solid var(--ink);transition:transform .15s, box-shadow .15s;
+    display:inline-block;
+  }
+  .btn.primary{background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--pass)}
+  .btn.primary:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--pass)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:var(--paper)}
+
+  /* TEST REPORT CARD */
+  .report{
+    background:var(--card);border:2px solid var(--ink);border-radius:10px;
+    box-shadow:10px 10px 0 var(--ink);transform:rotate(1.6deg);
+    font-family:var(--mono);font-size:13px;overflow:hidden;
+  }
+  .report-head{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:2px solid var(--ink);background:var(--ink);color:var(--paper)}
+  .report-body{padding:8px 0}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px dashed var(--line);
+       opacity:0;animation:slide .5s forwards}
+  .row:nth-child(1){animation-delay:.4s}.row:nth-child(2){animation-delay:.7s}.row:nth-child(3){animation-delay:1s}
+  .row:nth-child(4){animation-delay:1.3s}.row:nth-child(5){animation-delay:1.6s}
+  @keyframes slide{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+  .pill{font-size:11px;font-weight:500;padding:2px 9px;border-radius:999px;color:#fff}
+  .pill.pass{background:var(--pass)}.pill.run{background:var(--warn)}.pill.queue{background:var(--muted)}
+  .report-foot{padding:12px 16px;color:var(--muted);font-size:12px}
+
+  /* SECTIONS */
+  section{padding:84px 0;border-top:2px solid var(--ink)}
+  .sec-label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(32px,4vw,52px);letter-spacing:-.03em;line-height:1.05;max-width:16em;margin-bottom:48px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{
+    background:var(--card);border:1.5px solid var(--ink);border-radius:8px;padding:28px;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:0 10px 0 var(--ink)}
+  .card .ic{font-family:var(--mono);font-size:13px;color:var(--pass);margin-bottom:18px;display:block}
+  .card h3{font-family:var(--display);font-size:24px;font-weight:600;margin-bottom:10px;letter-spacing:-.02em}
+  .card p{color:var(--muted);font-size:15px}
+
+  /* STEPS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid var(--ink);border-radius:10px;background:var(--card);overflow:hidden}
+  .step{padding:30px 26px;border-right:2px solid var(--ink)}
+  .step:last-child{border-right:none}
+  .num{font-family:var(--display);font-size:56px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--ink);margin-bottom:14px}
+  .step h3{font-size:18px;font-weight:600;margin-bottom:6px}
+  .step p{font-size:14px;color:var(--muted)}
+
+  /* BANNER */
+  .banner{background:var(--ink);color:var(--paper);border-radius:12px;padding:56px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+  .banner h2{margin:0;color:var(--paper);font-size:clamp(28px,3.4vw,42px)}
+  .banner .btn.primary{background:var(--paper);color:var(--ink);border-color:var(--paper);box-shadow:4px 4px 0 var(--warn)}
+
+  footer{border-top:2px solid var(--ink);padding:30px 0 48px;font-size:13px;color:var(--muted);font-family:var(--mono)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  /* load-in */
+  .rise{opacity:0;transform:translateY(22px);animation:rise .8s forwards}
+  .d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.3s}.d4{animation-delay:.42s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  @media(max-width:880px){
+    .hero{grid-template-columns:1fr;padding-bottom:64px}
+    .report{transform:none}
+    .grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .step:nth-child(2){border-right:none}
+    .step:nth-child(-n+2){border-bottom:2px solid var(--ink)}
+    nav ul{display:none}
+    .banner{padding:34px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div style="display:flex;align-items:center"><div class="logo">Ideabox<span>AI</span></div><span class="tag">QA</span></div>
+    <ul>
+      <li><a href="#coverage">Coverage</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#start">Get started</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow rise d1"><span class="dot"></span> QA environment · pre-production</div>
+      <h1 class="rise d2">Break it here,<br>not in <em>production.</em></h1>
+      <p class="lede rise d3">The IdeaboxAI QA environment is where every change is verified before it reaches users. Test new features, report issues and confirm fixes in one place.</p>
+      <div class="cta rise d4">
+        <a class="btn primary" href="#start">Open QA workspace</a>
+        <a class="btn ghost" href="#process">How QA works</a>
+      </div>
+    </div>
+
+    <aside class="report" aria-label="Sample test run">
+      <div class="report-head"><span>test-run · sample</span><span>qa.ideaboxai</span></div>
+      <div class="report-body">
+        <div class="row"><span>auth / login flow</span><span class="pill pass">PASS</span></div>
+        <div class="row"><span>knowledge base upload</span><span class="pill pass">PASS</span></div>
+        <div class="row"><span>copilot responses</span><span class="pill pass">PASS</span></div>
+        <div class="row"><span>connectors &amp; sync</span><span class="pill run">RUNNING</span></div>
+        <div class="row"><span>automations</span><span class="pill queue">QUEUED</span></div>
+      </div>
+      <div class="report-foot">Illustrative example, not live results.</div>
+    </aside>
+  </header>
+</div>
+
+<section id="coverage">
+  <div class="wrap">
+    <div class="sec-label">01 — Coverage</div>
+    <h2>What we put through its paces</h2>
+    <div class="grid">
+      <article class="card"><span class="ic">[ ✓ ] functional</span><h3>Features</h3><p>Every new feature and bug fix is exercised end to end against realistic scenarios before release.</p></article>
+      <article class="card"><span class="ic">[ ✓ ] regression</span><h3>Regressions</h3><p>Existing workflows are re-checked so a fix in one area never quietly breaks another.</p></article>
+      <article class="card"><span class="ic">[ ✓ ] integrations</span><h3>Connectors</h3><p>Email, calendar, drive and data-source connections are verified for access, sync and error handling.</p></article>
+      <article class="card"><span class="ic">[ ✓ ] access</span><h3>Roles &amp; permissions</h3><p>Confirm that people see only what they should, across users, teams and projects.</p></article>
+      <article class="card"><span class="ic">[ ✓ ] usability</span><h3>Experience</h3><p>Check flows, wording and layout on common browsers and screen sizes.</p></article>
+      <article class="card"><span class="ic">[ ✓ ] data</span><h3>Data &amp; answers</h3><p>Validate that answers match the underlying knowledge bases and data sources.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-label">02 — Process</div>
+    <h2>From build to sign-off in four steps</h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Plan</h3><p>Define scope and test cases for the release.</p></div>
+      <div class="step"><div class="num">2</div><h3>Test</h3><p>Run cases manually and with automation.</p></div>
+      <div class="step"><div class="num">3</div><h3>Report</h3><p>Log issues with steps, evidence and severity.</p></div>
+      <div class="step"><div class="num">4</div><h3>Sign off</h3><p>Re-test fixes and approve for release.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="banner">
+      <h2>Ready to test the next release?</h2>
+      <a class="btn primary" href="#">Open QA workspace</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 IdeaboxAI · QA environment</span>
+    <span>For internal testing only</span>
+  </div>
+</footer>
+</body>
+</html>
